@@ -1,26 +1,53 @@
 extends CharacterBody2D
 
+var control_modifiers = {
+	"normal": {
+		"horizontal": 1,
+		"jump": 1
+	},
+	"inverted_horiz": {
+		"horizontal": -1,
+		"jump": 1
+	},
+	"inverted_vert": {
+		"horizontal": 1,
+		"jump": -1
+	},
+	"fully_inverted": {
+		"horizontal": -1,
+		"jump": -1
+	}
+}
+
+var current_modifier = "normal"
+
+func get_control_multiplier(input_name: String) -> float:
+	return control_modifiers[current_modifier][input_name]
+	
+func set_modifier():
+#	if control_modifiers.has(new_modifier):
+#		current_modifier = new_modifier
+	if checkpt.level == 1:
+		current_modifier = "inverted_horiz"
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if position.y > 800:
 		die()
 
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
+	set_modifier()
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# jump
 	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+		velocity.y = JUMP_VELOCITY * get_control_multiplier("jump")
 
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("left", "right")
+	direction *= get_control_multiplier("horizontal")
 	if direction:
 		velocity.x = direction * SPEED
 	else:
