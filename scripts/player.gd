@@ -38,9 +38,15 @@ func set_modifier(new_modifier: String = "") -> void:
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 const COYOTE_TIME_MSEC = 500
+const HOLD := 0.2
 
 var last_on_floor_msec: int = 0
 var can_coyote: bool = true
+
+var jump_chain_limit := 2
+var jumps := 0
+
+var holdtime := 0.0
 
 func _process(_delta: float) -> void:
 	if position.y > 800:
@@ -55,10 +61,20 @@ func _physics_process(delta: float) -> void:
 	var now := Time.get_ticks_msec()
 	var within_coyote := (now - last_on_floor_msec) < COYOTE_TIME_MSEC and can_coyote
 	if Input.is_action_just_pressed("jump"):
-		#print("f:", is_on_floor(), " cc:", can_coyote, "e:", now - last_on_floor_msec)
-		if (is_on_floor() or within_coyote):
+		#print("f:", is_on_floor(), " cc: ", can_coyote, " e:", now - last_on_floor_msec)
+		#print(jumps)
+		if (is_on_floor() or within_coyote or jumps < jump_chain_limit):
+			holdtime = 0.0
 			velocity.y = JUMP_VELOCITY * get_control_multiplier("jump")
 			can_coyote = false
+			jumps += 1
+	if Input.is_action_pressed("jump"):
+		holdtime += delta
+	if Input.is_action_just_released("jump") and velocity.y < 0:
+		if holdtime < HOLD:
+			velocity.y *= 0.5
+		if holdtime > HOLD:
+			velocity.y *= 1.2
 	var direction := Input.get_axis("left", "right")
 	direction *= get_control_multiplier("horizontal")
 	if direction:
@@ -69,6 +85,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	if is_on_floor():
+		jumps = 0
 		last_on_floor_msec = Time.get_ticks_msec()
 		can_coyote = true
 func die() -> void:

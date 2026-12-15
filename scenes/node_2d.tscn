@@ -52,14 +52,14 @@ position = Vector2(63, 350)
 tile_map_data = PackedByteArray("AAAAAAQAAAAAAAEAAAADAAMAAAABAAEAAAAEAAMAAAABAAEAAAAGAAIAAAABAAEAAAAIAAIAAAAAAAEAAAAJAAIAAAAAAAEAAAAKAAIAAAAAAAEAAAABAAQAAAACAAEAAAAFAAMAAAAAAAEAAAD//wQAAAAAAAEAAAD//wMAAAAAAAEAAAD//wIAAAAAAAEAAAD//wEAAAAAAAEAAAD//wAAAAAAAAEAAAALAAIAAAAAAAEAAAAMAAMAAAAAAAEAAAANAAMAAAAAAAEAAAAOAAQAAAAAAAEAAAAPAAQAAAAAAAEAAAAQAAQAAAAAAAEAAAARAAUAAAAAAAEAAAASAAYAAAAAAAEAAAATAAYAAAAAAAEAAAAUAAUAAAABAAEAAAAVAAUAAAABAAEAAAAWAAUAAAAAAAEAAAA=")
 tile_set = SubResource("TileSet_h5c0k")
 
-[node name="checkpoint" type="Area2D" parent="." unique_id=751696411]
+[node name="checkpoint_1" type="Area2D" parent="." unique_id=751696411]
 position = Vector2(1303, 195)
 script = ExtResource("3_4vge2")
 
-[node name="Checkpoint" type="Sprite2D" parent="checkpoint" unique_id=701408054]
+[node name="Checkpoint" type="Sprite2D" parent="checkpoint_1" unique_id=701408054]
 texture = ExtResource("3_rnjyy")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="checkpoint" unique_id=1151616347]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="checkpoint_1" unique_id=1151616347]
 physics_interpolation_mode = 2
 position = Vector2(1.5, 8)
 shape = SubResource("RectangleShape2D_rnjyy")
