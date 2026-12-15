@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://drxk17l66w1k4" path="res://assets/tilemap.png" id="1_6e84v"]
 [ext_resource type="PackedScene" uid="uid://uhvijl0fmn67" path="res://scenes/player.tscn" id="2_4dvvg"]
+[ext_resource type="Texture2D" uid="uid://cbdhgr1lf5ym4" path="res://assets/checkpoint.png" id="3_rnjyy"]
 
 [sub_resource type="GDScript" id="GDScript_rf3rd"]
 script/source = "extends Sprite2D
@@ -26,6 +27,9 @@ texture_region_size = Vector2i(128, 128)
 0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
 8:1/0 = 0
 1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, 1.1000061, 64, 0, 64, 64, -64, 64)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
 
 [sub_resource type="TileSet" id="TileSet_h5c0k"]
 tile_size = Vector2i(128, 128)
@@ -34,12 +38,6 @@ sources/0 = SubResource("TileSetAtlasSource_4sd1p")
 
 [node name="main" type="Node2D" unique_id=1537844707]
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1120162040]
-offset_left = -2.0
-offset_right = 1183.0
-offset_bottom = 667.0
-color = Color(0.9340804, 0.9340805, 0.93408036, 1)
-
 [node name="meow" type="Sprite2D" parent="." unique_id=852430682]
 script = SubResource("GDScript_rf3rd")
 
@@ -47,5 +45,9 @@ script = SubResource("GDScript_rf3rd")
 position = Vector2(63, 350)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1762104159]
-tile_map_data = PackedByteArray("AAAAAAQAAAAAAAEAAAABAAQAAAAAAAEAAAADAAMAAAAAAAEAAAAEAAMAAAAAAAEAAAAGAAIAAAAAAAEAAAAIAAIAAAAAAAEAAAAJAAIAAAAAAAEAAAAKAAIAAAAAAAEAAAA=")
+tile_map_data = PackedByteArray("AAAAAAQAAAAAAAEAAAADAAMAAAABAAEAAAAEAAMAAAABAAEAAAAGAAIAAAABAAEAAAAIAAIAAAAAAAEAAAAJAAIAAAAAAAEAAAAKAAIAAAAAAAEAAAABAAQAAAACAAEAAAAFAAMAAAAAAAEAAAD//wQAAAAAAAEAAAD//wMAAAAAAAEAAAD//wIAAAAAAAEAAAD//wEAAAAAAAEAAAD//wAAAAAAAAEAAAA=")
 tile_set = SubResource("TileSet_h5c0k")
+
+[node name="Checkpoint" type="Sprite2D" parent="." unique_id=701408054]
+position = Vector2(1303, 195)
+texture = ExtResource("3_rnjyy")
