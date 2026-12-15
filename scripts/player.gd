@@ -4,6 +4,10 @@ extends CharacterBody2D
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 
+func _process(delta: float) -> void:
+	if position.y > 800:
+		die()
+
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -23,3 +27,9 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	move_and_slide()
+func die() -> void:
+	if checkpt.check_point_pos != Vector2.ZERO:
+		global_position = checkpt.check_point_pos
+	else:
+		global_position = Vector2(63, 350)
+	velocity = Vector2.ZERO
