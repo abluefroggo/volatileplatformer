@@ -1,5 +1,8 @@
 extends CharacterBody2D
 
+var deaths := 0
+var last_on_floor = Time.get_ticks_msec()
+
 var control_modifiers = {
 	"normal": {
 		"horizontal": 1,
@@ -19,22 +22,29 @@ var control_modifiers = {
 	}
 }
 
-var current_modifier = "normal"
+var current_modifier := "normal"
 
 func get_control_multiplier(input_name: String) -> float:
 	return control_modifiers[current_modifier][input_name]
 	
-func set_modifier():
-#	if control_modifiers.has(new_modifier):
-#		current_modifier = new_modifier
+func set_modifier(new_modifier: String = "") -> void:
+	if new_modifier != "" and control_modifiers.has(new_modifier):
+		current_modifier = new_modifier
+		return
 	if checkpt.level == 1:
 		current_modifier = "inverted_horiz"
 
+
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
+const COYOTE_TIME_MSEC = 500
+
+var last_on_floor_msec: int = 0
+var can_coyote: bool = true
 
 func _process(_delta: float) -> void:
 	if position.y > 800:
+		deaths += 1
 		die()
 
 
@@ -42,10 +52,13 @@ func _physics_process(delta: float) -> void:
 	set_modifier()
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY * get_control_multiplier("jump")
-
+	var now := Time.get_ticks_msec()
+	var within_coyote := (now - last_on_floor_msec) < COYOTE_TIME_MSEC and can_coyote
+	if Input.is_action_just_pressed("jump"):
+		#print("f:", is_on_floor(), " cc:", can_coyote, "e:", now - last_on_floor_msec)
+		if (is_on_floor() or within_coyote):
+			velocity.y = JUMP_VELOCITY * get_control_multiplier("jump")
+			can_coyote = false
 	var direction := Input.get_axis("left", "right")
 	direction *= get_control_multiplier("horizontal")
 	if direction:
@@ -54,6 +67,10 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	move_and_slide()
+	
+	if is_on_floor():
+		last_on_floor_msec = Time.get_ticks_msec()
+		can_coyote = true
 func die() -> void:
 	if checkpt.check_point_pos != Vector2.ZERO:
 		global_position = checkpt.check_point_pos
