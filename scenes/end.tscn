@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cdlpe4xbx2hjc"]
 
+[ext_resource type="Script" uid="uid://bprt3fjkmrum4" path="res://scripts/end.gd" id="1_3d26k"]
 [ext_resource type="Script" uid="uid://b3fhd1qcowwce" path="res://scripts/button2.gd" id="1_mwn6m"]
 
 [node name="End" type="Node2D" unique_id=1858377117]
+script = ExtResource("1_3d26k")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1029088450]
 offset_right = 1151.0
@@ -22,3 +24,11 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
 text = "Main Menu"
 script = ExtResource("1_mwn6m")
+
+[node name="TimeLabel" type="Label" parent="." unique_id=311658985]
+offset_left = 456.0
+offset_top = 222.0
+offset_right = 714.0
+offset_bottom = 272.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32

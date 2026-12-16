@@ -1,5 +1,10 @@
 extends CharacterBody2D
 
+@onready var timer_label = get_tree().current_scene.get_node("CanvasLayer/TimerLabel")
+
+var elapsed_time := 0.0
+var timer_running := true
+
 var deaths := 0
 var last_on_floor = Time.get_ticks_msec()
 
@@ -39,6 +44,8 @@ func set_modifier(new_modifier: String = "") -> void:
 	if checkpt.level == 3:
 		jump_chain_limit = 2
 	if checkpt.level == 4:
+		timer_running = false
+		checkpt.completion_time = elapsed_time
 		checkpt.level = 0
 		die()
 		get_tree().change_scene_to_file("res://scenes/end.tscn")
@@ -57,7 +64,14 @@ var jumps := 0
 
 var holdtime := 0.0
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if timer_running:
+		elapsed_time += delta
+	var minutes = int(elapsed_time) / 60
+	var seconds = int(elapsed_time) % 60
+	var milliseconds = int((elapsed_time - int(elapsed_time)) * 1000)
+	
+	timer_label.text = "%02d:%02d.%03d" % [minutes, seconds, milliseconds]
 	if position.y > 800:
 		deaths += 1
 		die()
