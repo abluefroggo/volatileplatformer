@@ -12,3 +12,6 @@ func _on_body_entered(body: Node2D) -> void:
 		checkpt.check_point_pos = global_position
 		checkpt.level += 1
 		print(checkpt.level)
+		
+		var animation = $checkpointtext/AnimationPlayer
+		animation.play("checkpoint_notification")

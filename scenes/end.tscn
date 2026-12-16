@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cdlpe4xbx2hjc"]
+
+[ext_resource type="Script" uid="uid://b3fhd1qcowwce" path="res://scripts/button2.gd" id="1_mwn6m"]
+
+[node name="End" type="Node2D" unique_id=1858377117]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1029088450]
+offset_right = 1151.0
+offset_bottom = 643.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 100
+text = "You win :3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1353217710]
+offset_left = 453.0
+offset_top = 375.0
+offset_right = 714.0
+offset_bottom = 431.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Main Menu"
+script = ExtResource("1_mwn6m")

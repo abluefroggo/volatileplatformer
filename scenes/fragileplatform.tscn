@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://doqu820f86gsb"]
+
+[ext_resource type="Script" uid="uid://77qi1r10lfvm" path="res://scripts/fragileplatform.gd" id="1_bspbl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2fsqa"]
+size = Vector2(168, 39)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_43me5"]
+load_path = "res://.godot/imported/meow.png-fc6a56ef5b4247f32e81aa2206f1e566.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3u8ya"]
+size = Vector2(169, 37)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=404844046]
+script = ExtResource("1_bspbl")
+
+[node name="Timer" type="Timer" parent="." unique_id=215943757]
+wait_time = 0.8
+one_shot = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2024338666]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1649013240]
+position = Vector2(2, 0.5)
+shape = SubResource("RectangleShape2D_2fsqa")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=325729870]
+scale = Vector2(0.1821614, 0.08066405)
+texture = SubResource("CompressedTexture2D_43me5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1267169231]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_3u8ya")

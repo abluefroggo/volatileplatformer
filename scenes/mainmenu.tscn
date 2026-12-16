@@ -78,3 +78,15 @@ text = "Quit"
 position = Vector2(856, 358)
 scale = Vector2(2.3359375, 2.3914285)
 texture = ExtResource("1_5mbse")
+
+[node name="CreditsPopup" type="PanelContainer" parent="." unique_id=1863149275]
+layout_mode = 0
+offset_left = 348.0
+offset_top = 168.0
+offset_right = 849.0
+offset_bottom = 511.0
+
+[node name="CreditsLabel" type="RichTextLabel" parent="CreditsPopup" unique_id=103145613]
+layout_mode = 2
+text = "Cabinet Grotesk: ITF FFL distributed by fontshare
+all code and artwork by me, abluefroggo"

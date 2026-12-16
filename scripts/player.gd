@@ -33,7 +33,16 @@ func set_modifier(new_modifier: String = "") -> void:
 		return
 	if checkpt.level == 1:
 		current_modifier = "inverted_horiz"
-
+	if checkpt.level == 2:
+		jump_chain_limit = 4
+		current_modifier = "normal"
+	if checkpt.level == 3:
+		jump_chain_limit = 2
+	if checkpt.level == 4:
+		checkpt.level = 0
+		die()
+		get_tree().change_scene_to_file("res://scenes/end.tscn")
+		
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
@@ -93,3 +102,6 @@ func die() -> void:
 	else:
 		global_position = Vector2(63, 350)
 	velocity = Vector2.ZERO
+	
+	for platform in get_tree().get_nodes_in_group("fragile_platforms"):
+		platform.reset_platform()
