@@ -53,7 +53,6 @@ func _process(_delta: float) -> void:
 		deaths += 1
 		die()
 
-
 func _physics_process(delta: float) -> void:
 	set_modifier()
 	if not is_on_floor():
@@ -71,8 +70,8 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("jump"):
 		holdtime += delta
 	if Input.is_action_just_released("jump") and velocity.y < 0:
-		if holdtime < HOLD:
-			velocity.y *= 0.5
+		#if holdtime < HOLD:
+			#velocity.y *= 0.5
 		if holdtime > HOLD:
 			velocity.y *= 1.2
 	var direction := Input.get_axis("left", "right")

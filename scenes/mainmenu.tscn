@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cotw5q0tmukwi"]
+
+[ext_resource type="Texture2D" uid="uid://crqv2f2m8s5vi" path="res://assets/player.png" id="1_5mbse"]
+[ext_resource type="FontFile" uid="uid://bihgqilhdu1f3" path="res://assets/CabinetGrotesk_Complete/Fonts/OTF/CabinetGrotesk-Medium.otf" id="1_natt5"]
+[ext_resource type="Script" uid="uid://bsdde13uo6l3r" path="res://scripts/button.gd" id="2_r3g3c"]
+
+[node name="Mainmenu" type="Control" unique_id=2067375738]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_r3g3c")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=877977810]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 1081.0
+offset_bottom = 160.0
+theme_override_colors/default_color = Color(0.0142752165, 0.014275218, 0.014275218, 1)
+theme_override_fonts/normal_font = ExtResource("1_natt5")
+theme_override_font_sizes/normal_font_size = 100
+text = "Volatile Platformer"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1490818106]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 168.0
+offset_right = 608.0
+offset_bottom = 581.0
+
+[node name="ButtonContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1349988375]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MarginContainer/ButtonContainer" unique_id=2093589508]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_natt5")
+theme_override_font_sizes/font_size = 35
+text = "Play"
+
+[node name="Button2" type="Button" parent="MarginContainer/ButtonContainer" unique_id=1908702961]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_natt5")
+theme_override_font_sizes/font_size = 35
+text = "Tutorial"
+
+[node name="Button3" type="Button" parent="MarginContainer/ButtonContainer" unique_id=1846019858]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_natt5")
+theme_override_font_sizes/font_size = 35
+text = "Settings"
+
+[node name="Button4" type="Button" parent="MarginContainer/ButtonContainer" unique_id=310134536]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_natt5")
+theme_override_font_sizes/font_size = 35
+text = "Credits"
+
+[node name="Button5" type="Button" parent="MarginContainer/ButtonContainer" unique_id=608339984]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_natt5")
+theme_override_font_sizes/font_size = 35
+text = "Quit"
+
+[node name="Player" type="Sprite2D" parent="." unique_id=1394889762]
+position = Vector2(856, 358)
+scale = Vector2(2.3359375, 2.3914285)
+texture = ExtResource("1_5mbse")

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="volatileplatformer"
-run/main_scene="uid://ckcmsj1sluqm4"
+run/main_scene="uid://cotw5q0tmukwi"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 

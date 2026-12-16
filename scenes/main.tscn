@@ -1,0 +1,104 @@
+[gd_scene format=4 uid="uid://ckcmsj1sluqm4"]
+
+[ext_resource type="PackedScene" uid="uid://uhvijl0fmn67" path="res://scenes/player.tscn" id="1_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://drxk17l66w1k4" path="res://assets/tilemap.png" id="2_tbgi4"]
+[ext_resource type="Script" uid="uid://cajnhgc5uhf8b" path="res://scripts/checkpoint.gd" id="3_tefeu"]
+[ext_resource type="Texture2D" uid="uid://cbdhgr1lf5ym4" path="res://assets/checkpoint.png" id="4_o6xl0"]
+
+[sub_resource type="Gradient" id="Gradient_jyhfs"]
+colors = PackedColorArray(0, 0, 0, 1, 0.9141841, 0.93249696, 0.905162, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jyhfs"]
+gradient = SubResource("Gradient_jyhfs")
+fill_from = Vector2(0.5277778, 1)
+fill_to = Vector2(0.4764957, 0)
+
+[sub_resource type="GDScript" id="GDScript_rf3rd"]
+script/source = "extends Sprite2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	#meow	
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+	
+"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4sd1p"]
+texture = ExtResource("2_tbgi4")
+texture_region_size = Vector2i(128, 128)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+8:1/0 = 0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, 1.1000061, 64, 0, 64, 64, -64, 64)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+
+[sub_resource type="TileSet" id="TileSet_h5c0k"]
+tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_4sd1p")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rnjyy"]
+size = Vector2(67, 110)
+
+[node name="main" type="Node2D" unique_id=1537844707]
+
+[node name="abyssfade" type="TextureRect" parent="." unique_id=119276135]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -37.0
+offset_top = 708.0
+offset_right = 1719.0
+offset_bottom = 897.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = SubResource("GradientTexture2D_jyhfs")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1577404488]
+
+[node name="meow" type="Sprite2D" parent="." unique_id=852430682]
+script = SubResource("GDScript_rf3rd")
+
+[node name="player" parent="." unique_id=1873651580 instance=ExtResource("1_jyhfs")]
+position = Vector2(63, 350)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1762104159]
+tile_map_data = PackedByteArray("AAAAAAQAAAAAAAEAAAADAAMAAAABAAEAAAAEAAMAAAABAAEAAAAGAAIAAAABAAEAAAAIAAIAAAAAAAEAAAAJAAIAAAAAAAEAAAAKAAIAAAAAAAEAAAABAAQAAAACAAEAAAAFAAMAAAAAAAEAAAD//wQAAAAIAAEAAAD//wMAAAAIAAEAAAD//wIAAAAIAAEAAAD//wEAAAAIAAEAAAD//wAAAAAAAAEAAAALAAIAAAACAAEAAAAMAAMAAAAAAAEAAAANAAMAAAACAAEAAAAOAAQAAAAAAAEAAAAPAAQAAAAAAAEAAAAQAAQAAAACAAEAAAARAAUAAAACAAEAAAASAAYAAAAAAAEAAAATAAYAAAAAAAEAAAAUAAUAAAABAAEAAAAVAAUAAAABAAEAAAAWAAUAAAAAAAEAAAAGAAMAAAAIAAEAAAAGAAQAAAAIAAEAAAAFAAQAAAAIAAEAAAAEAAQAAAAIAAEAAAADAAQAAAAIAAEAAAADAAUAAAAIAAEAAAAEAAUAAAAIAAEAAAAFAAUAAAAIAAEAAAAGAAUAAAAIAAEAAAABAAUAAAAIAAEAAAAAAAUAAAAIAAEAAAD//wUAAAAIAAEAAAD//wYAAAAIAAEAAAAAAAYAAAAIAAEAAAABAAYAAAAIAAEAAAD+/wQAAAAIAAEAAAD+/wMAAAAIAAEAAAD+/wIAAAAIAAEAAAD+/wEAAAAIAAEAAAD+/wAAAAAAAAEAAAD9/wAAAAAAAAEAAAD9/wEAAAAIAAEAAAD9/wIAAAAIAAEAAAD9/wMAAAAIAAEAAAD9/wQAAAAIAAEAAAD9/wUAAAAIAAEAAAD9/wYAAAAIAAEAAAD+/wYAAAAIAAEAAAD+/wUAAAAIAAEAAAAIAAMAAAAIAAEAAAAIAAQAAAAIAAEAAAAIAAUAAAAIAAEAAAAJAAUAAAAIAAEAAAAJAAQAAAAIAAEAAAAJAAMAAAAIAAEAAAAKAAMAAAAIAAEAAAAKAAQAAAAIAAEAAAAKAAUAAAAIAAEAAAALAAUAAAAIAAEAAAALAAQAAAAIAAEAAAALAAMAAAAIAAEAAAAMAAQAAAAIAAEAAAANAAQAAAAIAAEAAAANAAUAAAAIAAEAAAAMAAUAAAAIAAEAAAAOAAUAAAAIAAEAAAAPAAUAAAAIAAEAAAAQAAUAAAAIAAEAAAARAAYAAAAIAAEAAAAQAAYAAAAIAAEAAAAPAAYAAAAIAAEAAAAOAAYAAAAIAAEAAAANAAYAAAAIAAEAAAAMAAYAAAAIAAEAAAALAAYAAAAIAAEAAAAKAAYAAAAIAAEAAAAJAAYAAAAIAAEAAAAIAAYAAAAIAAEAAAAUAAYAAAAIAAEAAAAVAAYAAAAIAAEAAAAWAAYAAAAIAAEAAAAGAAYAAAAIAAEAAAAFAAYAAAAIAAEAAAAEAAYAAAAIAAEAAAADAAYAAAAIAAEAAAD8/wAAAAAAAAEAAAD7/wAAAAAAAAEAAAD6/wAAAAAAAAEAAAD5/wAAAAAAAAEAAAA=")
+tile_set = SubResource("TileSet_h5c0k")
+
+[node name="checkpoint_1" type="Area2D" parent="." unique_id=751696411]
+position = Vector2(1303, 195)
+script = ExtResource("3_tefeu")
+
+[node name="Checkpoint" type="Sprite2D" parent="checkpoint_1" unique_id=701408054]
+texture = ExtResource("4_o6xl0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="checkpoint_1" unique_id=1151616347]
+physics_interpolation_mode = 2
+position = Vector2(1.5, 8)
+shape = SubResource("RectangleShape2D_rnjyy")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1572646480]
+offset_left = -828.0
+offset_top = 72.0
+offset_right = -275.0
+offset_bottom = 1215.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect" unique_id=1193814171]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 814.0
+offset_right = 3773.0
+offset_bottom = 1957.0
+color = Color(0, 0, 0, 1)
